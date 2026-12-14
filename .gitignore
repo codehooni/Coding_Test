@@ -1,0 +1,20 @@
+# Editor settings (local paths, personal config)
+.vscode/
+
+# Compiled C/C++ output
+*.exe
+*.out
+*.o
+*.obj
+a.out
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
