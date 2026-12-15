@@ -1,11 +1,10 @@
 /*
 
 1. 아이디어
-- dp[1] = 1
-- dp[i] = dp[j] (j < i, arr[j] < arr[i], max(dp[j]) for j = 1 -> i - 1)
+- dp[i] = max(dp[j] + 1)  (j < i, arr[j] < arr[i]), 없으면 1
 
 2. 시간복잡도
-- O(N); N ≤ 1,000
+- O(N^2); N ≤ 1,000
 
 3. 자료구조
 - arr: vector<int>
@@ -15,6 +14,7 @@
 
 #include <iostream>
 #include <vector>
+#include <algorithm>
 
 using namespace std;
 
@@ -31,16 +31,13 @@ int main() {
         cin >> arr[i];
     
     // Logic
-    int cnt = 0;
-    int last = -1;
-    for(int i = 1; i <= n; i++) {
-        if(last < arr[i]) {
-            cnt++;
-            last = arr[i];
-        }
-    }
+    vector<int> dp(n + 1, 1);
+    for(int i = 1; i <= n; i++)
+        for(int j = 1; j < i; j++)
+            if(arr[j] < arr[i])
+                dp[i] = max(dp[i], dp[j] + 1);
 
-    cout << cnt;
+    cout << *max_element(dp.begin(), dp.end());
 
     return 0;
 }
