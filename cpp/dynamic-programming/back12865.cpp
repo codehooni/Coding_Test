@@ -38,28 +38,31 @@ struct Element {
 
 int N, K;
 constexpr int MAX_N = 100;
+constexpr int MAX_K = 100'000;
 
 vector<Element> arr(MAX_N);
+vector<vector<int>> dp(MAX_N + 1, vector<int>(MAX_K + 1, -1));
 
-int dp(int idx, int weight) {
-    if(idx == )
+int func(int idx, int weight) {
+    if(dp[idx][weight] > -1) return dp[idx][weight];
 
-    int v1, v2;
-    v1 = arr[idx].v + dp(idx + 1, weight + arr[idx].w);
-    v2 = dp(idx + 1, weight);
+    if(idx == N) return 0;
 
-    return max(v1, v2);
+    int v1 = 0, v2;
+    if(weight + arr[idx].w <= K)
+        v1 = arr[idx].v + func(idx + 1, weight + arr[idx].w);
+    v2 = func(idx + 1, weight);
+
+    return dp[idx][weight] = max(v1, v2);
 }
 
 int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    // Input Data
     cin >> N >> K;
-    for(auto& a: arr) cin >> a.w >> a.v;
-
-    
+    for(int i = 0; i < N; i++) cin >> arr[i].w >> arr[i].v;
+    cout << func(0, 0);
 
     return 0;
 }
