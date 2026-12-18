@@ -8,6 +8,14 @@
 
 - 풀다가 구조체 연산자 오버라이드 하면서 AI에게 방법을 물어보니 투포인터는 안 된다고 한다.
 
+- DP에 대한 영상을 다시보고 왔다.
+- DP를 다시 간단히 정리하면 문제를 하위 문제로 나눌 수 있고 그게 답까지 연결될 때 사용한다. - 가장 중요
+- BFS/DFS로 풀다가 Time complexity가 너무 큰 경우 반복되는 것을 memo하면 시간복잡도가 크게 줄어든다.
+
+- 어떤 영상을 보았는데 DFS로 푸는 영상이다.
+- 먼저 DFS를 한다음에 memo를 하니 풀렸다 ㅋㅋㅋ
+- 나도 먼저 Brute Force로 먼저 해보자
+
 2. 시간복잡도
 - O(NlogN); N ≤ 100
 
@@ -26,54 +34,32 @@ using namespace std;
 struct Element {
     int w;
     int v;
-
-    Element operator+(const Element& other) const {
-        return {w + other.w, v + other.v};
-    }
-
-    Element& operator+=(const Element& other) {
-        w += other.w;
-        v += other.v;
-        return *this;
-    }
-
-    Element& operator-=(const Element& other) {
-        w -= other.w;
-        v -= other.v;
-        return *this;
-    }
 };
+
+int N, K;
+constexpr int MAX_N = 100;
+
+vector<Element> arr(MAX_N);
+
+int dp(int idx, int weight) {
+    if(idx == )
+
+    int v1, v2;
+    v1 = arr[idx].v + dp(idx + 1, weight + arr[idx].w);
+    v2 = dp(idx + 1, weight);
+
+    return max(v1, v2);
+}
 
 int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int n, k;
-    cin >> n >> k;
-
-    vector<Element> arr(n);
+    // Input Data
+    cin >> N >> K;
     for(auto& a: arr) cin >> a.w >> a.v;
 
-    // for(auto& a: arr) cout << a.w << ' ' << a.v << endl; 
-
-    sort(arr.begin(), arr.end(), [](const Element& x, const Element& y){
-        return (x.w == y.w) ? x.v < y.v : x.w < y.w;
-    }); // 비교 함수 구조체나 class로 넣으면 좋을듯
-
-    int i = 0, j = 0;
-    Element cur;
-    int answer = 0;
-    while(true) {
-        if(cur.w < k) {
-            cur += arr[++j];
-        } else if(cur.w == k) {
-            answer = max(answer, cur.v);
-            cur.j++;
-        } else {
-            i++;
-        }
-        curSum += 
-    }
+    
 
     return 0;
 }
