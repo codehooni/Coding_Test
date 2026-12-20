@@ -1,5 +1,5 @@
 # Editor settings (local paths, personal config)
-.vscode/*
+**/.vscode/*
 !.vscode/cpp.code-snippets
 
 # Compiled C/C++ output
