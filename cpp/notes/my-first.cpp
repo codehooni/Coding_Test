@@ -73,7 +73,7 @@ void bfsGrid(int sr, int sc) {
         for(int d = 0; d < 4; d++) {
             int nr = r + dr[d], nc = c + dc[d];
 
-            if(0 <= nr && nr < N && 0 <= nc && nc <= M && board[nr][nc] == 1) {
+            if(0 <= nr && nr < N && 0 <= nc && nc < M && board[nr][nc] == 1) {
                 board[nr][nc] = board[r][c] + 1;
                 q.push({nr, nc});
             }
@@ -83,7 +83,7 @@ void bfsGrid(int sr, int sc) {
 
 /*
 ===============================
-BFS - 2차원 격자 (board에 거리 기록)
+DFS - 재귀, 연결 요소 개수
 ===============================
 */
 // C++ 재귀는 깊이 1e5까지만
@@ -122,7 +122,7 @@ vector<int> dijkstra(int start) {
     pq.push({0, start});
 
     while(!pq.empty()) {
-        auto [currDist, currNode] = pq.top(); qp.pop();
+        auto [currDist, currNode] = pq.top(); pq.pop();
 
         if (currDist > distance[currNode]) continue;
 
@@ -214,7 +214,7 @@ int main() {
     cout << [](const int a, const int b){ return a + b; }(3, 7) << '\n';
 
     // sorted(students, key=lambda x: x[1], reverse=True)
-    vector<pair<int, int>> students = {{"홍길동", 30}, {"아무개", 20}};
+    vector<pair<string, int>> students = {{"홍길동", 30}, {"아무개", 20}};
     sort(students.begin(), students.end(), 
         [](const auto& x, const auto& y) { return x.second > y.second; });
     
