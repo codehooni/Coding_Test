@@ -182,14 +182,14 @@ int main() {
     math
     ================================
     */
-   int g1 = 21;
-   int g2 = 14;
-   int g = gcd(g1, g2);
-   // Least common multiple (LCM): lcm() or use the GCD
-   long long l1 = lcm(g1, g2);
-   long long l2 = 1LL * g1 / gcd(g1, g2) * g2;
+    int g1 = 21;
+    int g2 = 14;
+    int g = gcd(g1, g2);
+    // Least common multiple (LCM): lcm() or use the GCD
+    long long l1 = lcm(g1, g2);
+    long long l2 = 1LL * g1 / gcd(g1, g2) * g2;
 
-   cout << g << ' ' << l1 << ' ' << l2 << '\n';
+    cout << g << ' ' << l1 << ' ' << l2 << '\n';
 
 
     /*
@@ -289,6 +289,89 @@ int main() {
     string word;
     while (ss >> word) cout << word << ','; // a,b,c,
     cout << '\n';
+
+    // split by a delimiter (Python split(','))
+    stringstream csv("10,20,30");
+    string token;
+    while (getline(csv, token, ',')) cout << stoi(token) << ' '; // 10 20 30
+    cout << '\n';
+
+    // find(찾을 문자열, 시작 위치): 모든 위치 찾기 (겹침 포함)
+    string text = "abcabc";
+    for (size_t pos = text.find("abc"); pos != string::npos; pos = text.find("abc", pos + 1))
+        cout << pos << ' '; // 0 3
+    cout << '\n';
+    cout << text.rfind("abc") << '\n'; // 3 (뒤에서부터 찾기)
+
+    // 수정: 원본이 바뀐다. 인자는 (위치, 개수)
+    string edit = "hello";
+    edit += " world";         // hello world
+    edit.insert(0, ">> ");    // >> hello world
+    edit.erase(0, 3);         // hello world
+    edit.replace(0, 5, "HI"); // HI world (Python과 달리 구간을 교체)
+    edit.push_back('!');
+    edit.pop_back();
+    cout << edit << '\n'; // HI world
+
+    // 특정 문자 모두 제거 (Python replace('l', ''))
+    string removed = "hello";
+    removed.erase(remove(removed.begin(), removed.end(), 'l'), removed.end());
+    cout << removed << '\n'; // heo 
+
+    // 접두사 / 접미사 (Python startswith / endswith)
+    string file = "main.cpp", ext = ".cpp";
+    bool starts = file.compare(0, 4, "main") == 0;
+    bool ends = file.size() >= ext.size()
+        && file.compare(file.size() - ext.size(), ext.size(), ext) == 0;
+    cout << starts << ' ' << ends << '\n'; // 1 1
+
+    // 문자 판별과 변환. toupper/tolower는 int를 반환하므로 char로 받는다
+    char ch = 'b';
+    char upper = toupper(ch);
+    cout << (bool)isalpha(ch) << (bool)isdigit(ch) << (bool)isalnum(ch) << ' ' << upper << '\n'; // 101 B
+    cout << '7' - '0' << ' ' << ch - 'a' << ' ' << (char)('a' + 2) << '\n'; // 7 1 c
+
+    // 같은 문자 반복, 개수 세기, 정렬
+    cout << string(3, '*') << '\n'; // ***
+    cout << count(text.begin(), text.end(), 'a') << '\n'; // 2
+    sort(text.begin(), text.end());
+    cout << text << '\n'; // aabbcc (애너그램 비교)
+
+    // 사전순 비교: 숫자 문자열은 길이가 다르면 주의
+    cout << (string("10") < string("9")) << '\n'; // 1
+
+
+    /*
+    ================================
+    Bitset
+    ================================
+    */
+
+    // 크기는 컴파일할 때 정해진 상수여야 한다. 출력은 왼쪽이 최상위 비트
+    bitset<8> bits(13);
+    cout << bits << '\n'; // 00001101
+
+    // 2진수 변환
+    cout << bitset<8>(string("1101")).to_ulong() << '\n'; // 13 (큰 값은 to_ullong)
+
+    // 비트 조작. 0번은 맨 오른쪽 비트
+    bits.set(1);    // 1번 비트 켜기: 00001111
+    bits.reset(0);  // 0번 비트 끄기: 00001110
+    bits.flip(7);   // 7번 비트 뒤집기: 10001110
+    cout << bits << ' ' << bits[7] << '\n'; // 10001110 1
+
+    // count: 1의 개수, any: 하나라도 1, none: 모두 0, all: 모두 1
+    cout << bits.count() << bits.any() << bits.none() << bits.all() << '\n'; // 4100
+
+    // 비트 연산: & | ^ ~ << >>
+    bitset<4> b1("1100"), b2("1010");
+    cout << (b1 & b2) << ' ' << (b1 | b2) << ' ' << (b1 ^ b2) << '\n'; // 1000 1110 0110
+
+    // 부분집합 합: i번 비트가 1이면 합 i를 만들 수 있다. O(N * 최대합 / 64)
+    bitset<101> canMake;
+    canMake[0] = 1;
+    for (int w : {3, 5, 7}) canMake |= canMake << w;
+    cout << canMake[8] << canMake[9] << '\n'; // 10 (3+5는 가능, 9는 불가능)
 
 
     /*
