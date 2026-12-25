@@ -14,7 +14,7 @@
 - dp(i, w) = max(dp(i - 1, w - w[i]) + v[i], dp(i - 1, w))
 
 2. 시간복잡도
-- O(NM);  N ≤ 100, K ≤ 100,000
+- O(NK);  N ≤ 100, K ≤ 100,000
 
 3. 자료구조
 - arr: vector<pair<int, int>>
