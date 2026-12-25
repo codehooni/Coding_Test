@@ -18,6 +18,7 @@
 
 #include <iostream>
 #include <vector>
+#include <numeric>
 
 constexpr int MAX_K = 14, MAX_N = 14;
 
@@ -28,9 +29,9 @@ int main() {
     cin.tie(nullptr);
 
     // Initialize Data
-    vector<vector<int>> dp(MAX_K + 1, vector<int>(MAX_N + 1, 0));
+    vector<vector<int>> dp(MAX_N + 1, vector<int>(MAX_K + 1, 0));
 
-    for(int j = 1; j <= MAX_K; j++) dp[0][j] = j;
+    iota(dp[0].begin(), dp[0].end(), 0);
 
     for(int i = 1; i <= MAX_N; i++)
         for(int j = 1; j <= MAX_K; j++)
