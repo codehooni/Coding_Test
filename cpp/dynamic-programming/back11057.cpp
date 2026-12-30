@@ -8,7 +8,7 @@
 - dp[i][j] = dp[i][j - 1] + dp[i - 1][j]
 
 2. 시간복잡도
-- O(N^2); N ≤ 1,000
+- O(N); N ≤ 1,000
 
 3. 자료구조
 - dp: vector<vector<int>>
